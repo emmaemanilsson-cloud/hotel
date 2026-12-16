@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-$database = new PDO('sqlite:' . __DIR__ . '/database.db');
 
-$database->exec("PRAGMA foreign_keys = ON");
+require_once __DIR__ . '/connection.php';
+
 
 $database->exec("CREATE TABLE IF NOT EXISTS rooms(
                     id INTEGER PRIMARY KEY,
