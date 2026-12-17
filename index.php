@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . '/app/features.php';
+require_once __DIR__ . '/app/rooms.php';
 
 ?>
 
@@ -28,16 +29,19 @@ require_once __DIR__ . '/app/features.php';
             <label for="room_id">Choose your room here</label>
             <select id="room_id" name="room_id" required>
                 <option value="">Choose your room</option>
-                <option value="1">Io - Budget</option>
-                <option value="2">Callisto - Standard</option>
-                <option value="3">Ganymede - Luxury</option>
+                <?php foreach ($rooms as $room) : ?>
+                    <option value="<?php echo $room['id'] ?>"><?php echo htmlspecialchars($room['name'] . ' - ' . $room['type']) ?></option>
+                <?php endforeach ?>
             </select>
+
             <fieldset>
                 <legend>Enhance your stay</legend>
                 <?php foreach ($features as $feature) : ?>
-                <input type="checkbox" id="feature-<?php echo $feature['id'] ?>" name="features[]" value="<?php echo $feature['id'] ?>" />
-                <label for="feature-<?php echo $feature['id'] ?>"><?php echo htmlspecialchars($feature['name']) ?></label>
+                    <input type="checkbox" id="feature-<?php echo $feature['id'] ?>" name="features[]" value="<?php echo $feature['id'] ?>" />
+                    <label for="feature-<?php echo $feature['id'] ?>"><?php echo htmlspecialchars($feature['name']) ?></label>
                 <?php endforeach ?>
+
+                <button class="booking-button" type="submit">Book your stay</button>
 
             </fieldset>
 
