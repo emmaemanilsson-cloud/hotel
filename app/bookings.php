@@ -23,6 +23,17 @@ function validateInput(mixed $input): ?string
     }
 }
 
+function validateDate(string $date): ?DateTimeImmutable
+{
+    $converted_date = DateTimeImmutable::createFromFormat('!Y-m-d', $date);
+
+    if ($converted_date === false || $converted_date->format('Y-m-d') !== $date) {
+        return null;
+    } else {
+        return $converted_date;
+    }
+}
+
 
 if (isset($_POST['guest_username'], $_POST['check_in'], $_POST['check_out'], $_POST['room_id'])) {
     $guest_username = validateInput($_POST['guest_username']);
@@ -50,12 +61,39 @@ if (isset($_POST['guest_username'], $_POST['check_in'], $_POST['check_out'], $_P
 }
 
 
+if (empty($errors)) {
 
-//Check-in
+    $check_in_date = validateDate($check_in);
+    $check_out_date = validateDate($check_out);
+
+    if ($check_in_date === null) {
+        $errors[] = "Invalid check-in date";
+    }
+
+    if ($check_out_date === null) {
+        $errors[] = "Invalid check-out date";
+    }
+
+    if (empty($errors)) {
+
+        $min_date = new DateTimeImmutable('2027-01-01');
+        $max_date = new DateTimeImmutable('2027-01-31');
 
 
+        if ($check_in_date < $min_date || $check_in_date > $max_date) {
+            $errors[] = "Check-in must be within January 2027";
+        }
 
-   // $check_in_date = DateTimeImmutable::createFromFormat('!Y-m-d', $check_in);
+        if ($check_out_date < $min_date || $check_out_date > $max_date) {
+            $errors[] = "Check-out must be within January 2027";
+        }
+
+        if ($check_out_date <= $check_in_date) {
+            $errors[] = "Check-out must be after check-in";
+        }
+    }
+}
+var_dump($errors);
 
 
 
